@@ -6,6 +6,16 @@ Note: roles are cluster-wide; on a server with other databases using them, `drop
 Always prefer restoring the backup taken before applying (Step 2 of `README.md`).
 Manual rollback, newest first:
 
+## 20261211000600_invite_delivery.sql
+Removes invitation delivery status (bounced warnings stop). Invitations themselves are kept.
+```sql
+begin;
+drop index if exists app.invitations_email_message_idx;
+alter table app.invitations drop column if exists email_status_at, drop column if exists email_status, drop column if exists email_message_id;
+commit;
+```
+Then deploy the previous API version.
+
 ## 20261127000500_release_a.sql
 Removes Release A (crew clock-in, shift requests, time off, availability, safety, feedback, company policy, currency).
 **Data in the new tables is deleted** (requests, time off, safety reports, toolbox talks, feedback). Export them first if they matter.

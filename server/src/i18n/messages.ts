@@ -47,6 +47,7 @@ const en = {
   'safety.near_miss': { title: 'Near miss reported', body: '{name}: {text}' },
   'safety.hazard': { title: 'Hazard reported', body: '{name}: {text}' },
   'safety.talk': { title: 'Sign the toolbox talk', body: '{text}' },
+  'invite.bounced': { title: 'Invitation not delivered', body: 'The invitation to {email} bounced. Check the email address and send it again.' },
 } satisfies Dict;
 export type MessageKey = keyof typeof en;
 
@@ -88,6 +89,7 @@ const es: Record<MessageKey, Entry> = {
   'safety.near_miss': { title: 'Casi accidente reportado', body: '{name}: {text}' },
   'safety.hazard': { title: 'Peligro reportado', body: '{name}: {text}' },
   'safety.talk': { title: 'Firma la charla de seguridad', body: '{text}' },
+  'invite.bounced': { title: 'Invitación no entregada', body: 'La invitación a {email} rebotó. Revisa el correo y envíala de nuevo.' },
 };
 
 const fr: Record<MessageKey, Entry> = {
@@ -128,6 +130,7 @@ const fr: Record<MessageKey, Entry> = {
   'safety.near_miss': { title: 'Quasi-accident signalé', body: '{name} : {text}' },
   'safety.hazard': { title: 'Danger signalé', body: '{name} : {text}' },
   'safety.talk': { title: 'Signe la causerie sécurité', body: '{text}' },
+  'invite.bounced': { title: 'Invitation non livrée', body: 'L’invitation à {email} a été refusée. Vérifie l’adresse courriel et renvoie-la.' },
 };
 
 const pa: Record<MessageKey, Entry> = {
@@ -168,6 +171,7 @@ const pa: Record<MessageKey, Entry> = {
   'safety.near_miss': { title: 'ਹਾਦਸੇ ਤੋਂ ਬਚਾਅ ਦੀ ਰਿਪੋਰਟ', body: '{name}: {text}' },
   'safety.hazard': { title: 'ਖ਼ਤਰੇ ਦੀ ਰਿਪੋਰਟ', body: '{name}: {text}' },
   'safety.talk': { title: 'ਸੇਫਟੀ ਮੀਟਿੰਗ ’ਤੇ ਦਸਤਖ਼ਤ ਕਰੋ', body: '{text}' },
+  'invite.bounced': { title: 'ਸੱਦਾ ਨਹੀਂ ਪਹੁੰਚਿਆ', body: '{email} ਨੂੰ ਭੇਜਿਆ ਸੱਦਾ ਵਾਪਸ ਆ ਗਿਆ। ਈਮੇਲ ਪਤਾ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਭੇਜੋ।' },
 };
 
 const hi: Record<MessageKey, Entry> = {
@@ -208,6 +212,7 @@ const hi: Record<MessageKey, Entry> = {
   'safety.near_miss': { title: 'बाल-बाल बचे की रिपोर्ट', body: '{name}: {text}' },
   'safety.hazard': { title: 'ख़तरे की रिपोर्ट', body: '{name}: {text}' },
   'safety.talk': { title: 'सेफ़्टी मीटिंग पर हस्ताक्षर करें', body: '{text}' },
+  'invite.bounced': { title: 'आमंत्रण नहीं पहुँचा', body: '{email} को भेजा आमंत्रण वापस आ गया। ईमेल पता जाँचें और फिर से भेजें।' },
 };
 
 const gu: Record<MessageKey, Entry> = {
@@ -248,6 +253,7 @@ const gu: Record<MessageKey, Entry> = {
   'safety.near_miss': { title: 'અકસ્માત ટળ્યાનો રિપોર્ટ', body: '{name}: {text}' },
   'safety.hazard': { title: 'જોખમનો રિપોર્ટ', body: '{name}: {text}' },
   'safety.talk': { title: 'સેફ્ટી મીટિંગ પર સહી કરો', body: '{text}' },
+  'invite.bounced': { title: 'આમંત્રણ પહોંચ્યું નહીં', body: '{email} ને મોકલેલું આમંત્રણ પાછું આવ્યું. ઇમેઇલ સરનામું તપાસો અને ફરી મોકલો.' },
 };
 
 const DICTS: Record<Locale, Record<MessageKey, Entry>> = { en, 'es-MX': es, 'fr-CA': fr, pa, hi, gu };

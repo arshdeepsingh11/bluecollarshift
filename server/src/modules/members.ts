@@ -164,9 +164,9 @@ export default async function memberRoutes(app: FastifyInstance) {
     const { companyId } = parse(companyParams, req.params);
     requireCompany(a, companyId, 'members.invite');
     const rows = await db.asUser(a.userId, async (tx) =>
-      (await tx.query(`select id, email, full_name, role, expires_at, accepted_at, revoked_at, created_at from app.invitations where company_id = $1 order by created_at desc limit 200`, [companyId])).rows,
+      (await tx.query(`select id, email, full_name, role, expires_at, accepted_at, revoked_at, created_at, email_status from app.invitations where company_id = $1 order by created_at desc limit 200`, [companyId])).rows,
     );
-    return { items: rows.map((r) => ({ id: r.id, email: r.email, fullName: r.full_name, role: r.role, expiresAt: r.expires_at, acceptedAt: r.accepted_at, revokedAt: r.revoked_at, createdAt: r.created_at })) };
+    return { items: rows.map((r) => ({ id: r.id, email: r.email, fullName: r.full_name, role: r.role, expiresAt: r.expires_at, acceptedAt: r.accepted_at, revokedAt: r.revoked_at, createdAt: r.created_at, emailStatus: r.email_status })) };
   });
 
   app.post('/companies/:companyId/invitations', { config: { rateLimit: { max: 60, timeWindow: '1 hour' } } }, async (req, reply) => {
@@ -200,8 +200,12 @@ export default async function memberRoutes(app: FastifyInstance) {
     });
     const url = `${config.APP_URL}/invite?token=${encodeURIComponent(token)}`;
     const tz = (await db.asSystem((tx) => tx.query(`select timezone from app.companies where id = $1`, [companyId]))).rows[0]?.timezone ?? 'UTC';
-    await mailer.send({ to: body.email, ...templates.invitation({ companyName: m.companyName, inviterName: a.fullName ?? m.companyName, role: body.role, url, expiresAt: inv.expires_at, locale: normalizeLocale(inv.locale), timeZone: tz }) });
-    return reply.status(201).send({ id: inv.id, email: inv.email, fullName: inv.full_name, role: inv.role, expiresAt: inv.expires_at, acceptedAt: null, revokedAt: null, createdAt: inv.created_at });
+    const sent = await mailer.send({ to: body.email, ...templates.invitation({ companyName: m.companyName, inviterName: a.fullName ?? m.companyName, role: body.role, url, expiresAt: inv.expires_at, locale: normalizeLocale(inv.locale), timeZone: tz }) });
+    // Remember the provider's message id so the delivery webhook can report bounces on this invitation.
+    const emailStatus = sent.delivered ? 'sent' : 'failed';
+    const messageId = config.RESEND_API_KEY && sent.id ? sent.id.slice(0, 200) : null;
+    await db.asSystem((tx) => tx.query(`update app.invitations set email_message_id = $2, email_status = $3, email_status_at = now() where id = $1`, [inv.id, messageId, emailStatus]));
+    return reply.status(201).send({ id: inv.id, email: inv.email, fullName: inv.full_name, role: inv.role, expiresAt: inv.expires_at, acceptedAt: null, revokedAt: null, createdAt: inv.created_at, emailStatus });
   });
 
   app.post('/companies/:companyId/invitations/:invitationId/revoke', async (req) => {

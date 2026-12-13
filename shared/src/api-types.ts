@@ -67,6 +67,8 @@ export interface Invitation {
   acceptedAt: string | null;
   revokedAt: string | null;
   createdAt: string;
+  /** Email delivery: sent → delivered, or bounced/complained (reported by the email provider), or failed to send. */
+  emailStatus: 'sent' | 'failed' | 'delivered' | 'bounced' | 'complained';
 }
 
 export interface JobSite {

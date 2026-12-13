@@ -29,6 +29,8 @@ const schema = z
     CORS_ORIGINS: z.string().default('http://localhost:5173,http://localhost:4173'),
 
     RESEND_API_KEY: z.string().optional(),
+    /** Resend webhook signing secret (whsec_...). Enables delivery/bounce tracking for invitations. */
+    RESEND_WEBHOOK_SECRET: z.string().min(10).optional(),
     EMAIL_FROM: z.string().default('Blue Collar <no-reply@bluecollarshift.com>'),
     /** Local development: write emails to this folder instead of sending. */
     EMAIL_OUTBOX_DIR: z.string().default('.mail-outbox'),

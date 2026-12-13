@@ -50,7 +50,12 @@ export default function Employees() {
             <tbody>
               {pending.map((i) => (
                 <tr key={i.id}>
-                  <td><strong>{i.fullName}</strong><div className="bc-muted">{i.email}</div></td>
+                  <td>
+                    <strong>{i.fullName}</strong><div className="bc-muted">{i.email}</div>
+                    {(i.emailStatus === 'bounced' || i.emailStatus === 'complained') && <div className="bc-badge error bc-badge-wrap" role="status">{t('people.email_bounced')}</div>}
+                    {i.emailStatus === 'failed' && <div className="bc-badge error bc-badge-wrap" role="status">{t('people.email_failed')}</div>}
+                    {i.emailStatus === 'delivered' && <div className="bc-badge success bc-badge-wrap">{t('people.email_delivered')}</div>}
+                  </td>
                   <td>{t(`role.${i.role}`)}</td>
                   <td className="bc-muted">{t('people.expires', { date: fmtDate(i.expiresAt) })}</td>
                   <td className="num">

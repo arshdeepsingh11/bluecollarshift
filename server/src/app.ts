@@ -177,6 +177,7 @@ export async function buildApp(services: Services): Promise<FastifyInstance> {
     import('./modules/requests'),
     import('./modules/safety'),
     import('./modules/feedback'),
+    import('./modules/webhooks'),
   ]);
   await app.register(
     async (api) => {
