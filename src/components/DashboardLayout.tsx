@@ -20,7 +20,9 @@ export function DashboardLayout({ subtitle, navItems, children, showCompanySwitc
   const [online, setOnline] = useState(false);
   const [feedback, setFeedback] = useState(false);
   const loc = useLocation();
-  useEffect(() => setOpen(false), [loc.pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [loc.pathname]);
   useEffect(() => {
     getSocket();
     return onConnectionChange(setOnline);

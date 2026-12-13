@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { currentSurface } from './lib/surface';
 import { Loading } from './components/ui';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { getLocale, initialLocale, onLocaleChange, setLocale } from './i18n';
 
 // Each experience is a separate chunk: the public website never downloads app or auth code.
@@ -25,6 +26,7 @@ export default function App() {
   const locale = useLocaleKey();
   return (
     <BrowserRouter>
+      <ErrorBoundary>
       <Suspense key={locale} fallback={<Loading />}>
         {surface === 'app' && <AppSurface />}
         {surface === 'admin' && <AdminSurface />}
@@ -37,6 +39,7 @@ export default function App() {
           </Routes>
         )}
       </Suspense>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

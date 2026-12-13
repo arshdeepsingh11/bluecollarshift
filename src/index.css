@@ -20,7 +20,7 @@
 
   --bc-text: #14212b;
   --bc-text-2: #45566a;
-  --bc-text-3: #6b7b8d;
+  --bc-text-3: #5f6f80; /* 4.9:1 on white (WCAG AA) */
   --bc-on-primary: #ffffff;
 
   --bc-success: #1f7a4d;
@@ -126,3 +126,8 @@ html[data-script='gurmukhi'] body, html[data-script='devanagari'] body, html[dat
 .bc-chip[aria-pressed='true'] { background: var(--bc-primary, #1f5fa6); color: #fff; border-color: transparent; }
 .bc-day-grid { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; align-items: center; }
 .bc-captcha { min-height: 66px; margin: 8px 0; }
+
+/* Shown by ErrorBoundary instead of a blank page. */
+.error-screen { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
+.error-screen h1 { margin: 8px 0 0; font-size: 1.5rem; }
+.error-screen p { margin: 0 0 8px; max-width: 420px; color: var(--muted, #5b6470); }

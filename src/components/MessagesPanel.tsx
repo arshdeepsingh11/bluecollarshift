@@ -122,7 +122,9 @@ function Thread({ base, conversation, myId, onRead }: { base: string; conversati
     };
   }, [conversation.id, load, myId, path, send]);
 
-  useEffect(() => endRef.current?.scrollIntoView({ block: 'end' }), [msgs?.length]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: 'end' });
+  }, [msgs?.length]);
 
   function submit(e: FormEvent) {
     e.preventDefault();

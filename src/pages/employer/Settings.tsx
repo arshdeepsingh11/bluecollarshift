@@ -76,7 +76,9 @@ function CompanyForm({ company, editable, onSave }: { company: Company; editable
 
 function PayPolicy({ value, editable, onSave }: { value: Settings; editable: boolean; onSave: (b: PayrollSettingsInput) => Promise<void> }) {
   const [f, setF] = useState(value);
-  useEffect(() => setF(value), [value]);
+  useEffect(() => {
+    setF(value);
+  }, [value]);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setF({ ...f, [k]: v });
   function submit(e: FormEvent) {
     e.preventDefault();
