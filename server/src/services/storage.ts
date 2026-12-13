@@ -22,7 +22,11 @@ export function createStorage(config: Config, log: { error: (o: object, m: strin
     return { enabled: false, signedUpload: async () => null, signedDownload: async () => null };
   }
   const base = `${config.SUPABASE_URL.replace(/\/$/, '')}/storage/v1`;
-  const headers = { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' };
+  // New secret keys (sb_secret_...) are not JWTs: Supabase accepts them only on the apikey header.
+  // Legacy service_role keys are JWTs and also go on Authorization.
+  const headers: Record<string, string> = key.startsWith('sb_')
+    ? { apikey: key, 'Content-Type': 'application/json' }
+    : { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' };
   const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
 
   return {
