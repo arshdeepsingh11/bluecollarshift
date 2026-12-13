@@ -47,8 +47,12 @@
       "destination": "/app"
     },
     {
-      "source": "/((?!assets/|brand/|.*\\..*).*)",
-      "destination": "/"
+      "source": "/app/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/app"
     }
   ],
   "headers": [
@@ -81,7 +85,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://maps.googleapis.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; frame-src https://challenges.cloudflare.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.bluecollarshift.com wss://api.bluecollarshift.com https://maps.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-gHvaVw+TU/XL2q/0aBolubShBtiDE6m1XhMI2GUrT4M=' https://maps.googleapis.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; frame-src https://challenges.cloudflare.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.bluecollarshift.com wss://api.bluecollarshift.com https://maps.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
         }
       ]
     },
@@ -102,6 +106,57 @@
           "value": "public, max-age=604800"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/login",
+      "has": [
+        {
+          "type": "host",
+          "value": "bluecollarshift.com"
+        }
+      ],
+      "destination": "https://app.bluecollarshift.com/login",
+      "permanent": false
+    },
+    {
+      "source": "/signup",
+      "has": [
+        {
+          "type": "host",
+          "value": "bluecollarshift.com"
+        }
+      ],
+      "destination": "https://app.bluecollarshift.com/signup",
+      "permanent": false
+    },
+    {
+      "source": "/sign-in",
+      "has": [
+        {
+          "type": "host",
+          "value": "bluecollarshift.com"
+        }
+      ],
+      "destination": "https://app.bluecollarshift.com/login",
+      "permanent": false
+    },
+    {
+      "source": "/sign-up",
+      "has": [
+        {
+          "type": "host",
+          "value": "bluecollarshift.com"
+        }
+      ],
+      "destination": "https://app.bluecollarshift.com/signup",
+      "permanent": false
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/features",
+      "permanent": true
     }
   ]
 }

@@ -1,6 +1,23 @@
-# Blue Collar — public website only. The app and admin subdomains serve their own robots.txt (Disallow: /).
+# Blue Collar — public website. The app and admin subdomains serve their own robots.txt (Disallow: /).
 User-agent: *
 Allow: /
 Disallow: /app/
 Disallow: /admin/
+
+# AI assistants and answer engines are welcome to read the public site.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /app/
+Disallow: /admin/
+
 Sitemap: https://bluecollarshift.com/sitemap.xml

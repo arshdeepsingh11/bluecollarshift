@@ -1,17 +1,10 @@
 import { useEffect, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { appUrl } from '../../lib/surface';
+import { SEO } from './seo';
+import { FAQ, FEATURES, HOW_IT_WORKS, INDUSTRIES, INDUSTRY_BY_SLUG, type QA } from './content';
 
-/** Sets title/description client-side; the prerender step writes the same tags into static HTML. */
-export const SEO: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Blue Collar — Scheduling, GPS attendance & payroll prep for the trades', description: 'Schedule crews, verify clock-ins with GPS (even offline), approve timesheets transparently and prepare payroll. Built for construction, electrical, plumbing and HVAC companies across Canada, the United States and Mexico.' },
-  '/features': { title: 'Features — Blue Collar', description: 'Offline clock-in with GPS, job-site maps, scheduling, transparent timesheet adjustments, your own overtime policy, crew clock-in, shift swaps, time off, safety forms, messaging and payroll exports.' },
-  '/pricing': { title: 'Pricing — Blue Collar', description: 'Blue Collar is free during launch. No credit card required.' },
-  '/contact': { title: 'Contact — Blue Collar', description: 'Questions, demos and support for Blue Collar.' },
-  '/privacy': { title: 'Privacy policy — Blue Collar', description: 'How Blue Collar collects, uses and protects personal information.' },
-  '/terms': { title: 'Terms of service — Blue Collar', description: 'The terms that apply when you use Blue Collar.' },
-  '/security': { title: 'Security & vulnerability disclosure — Blue Collar', description: 'How we protect your data and how to report a security issue.' },
-};
+export { SEO };
 
 function useSeo(path: string) {
   useEffect(() => {
@@ -19,27 +12,43 @@ function useSeo(path: string) {
     if (!s) return;
     document.title = s.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', s.description);
+    const canonical = `https://bluecollarshift.com${path === '/' ? '' : path}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', s.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', s.description);
   }, [path]);
+}
+
+function FaqList({ items, level = 3 }: { items: QA[]; level?: 2 | 3 }) {
+  const H = level === 2 ? 'h2' : 'h3';
+  return (
+    <div className="pub-faq">
+      {items.map((x) => (
+        <details key={x.q}>
+          <summary><H>{x.q}</H></summary>
+          <p>{x.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function Crumbs({ trail }: { trail: [string, string?][] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="pub-crumbs">
+      <ol>
+        <li><Link to="/">Home</Link></li>
+        {trail.map(([name, to]) => <li key={name}>{to ? <Link to={to}>{name}</Link> : <span aria-current="page">{name}</span>}</li>)}
+      </ol>
+    </nav>
+  );
 }
 
 function Section({ children, tone }: { children: ReactNode; tone?: 'light' }) {
   return <section className={`pub-section ${tone ?? ''}`}><div className="pub-wrap">{children}</div></section>;
 }
 
-const FEATURES = [
-  ['Clock in anywhere — even offline', 'Employees clock in and out from their phone. No signal on site? Events are saved on the phone and sync automatically when back online, with device and server times kept for review.'],
-  ['GPS verification without tracking', 'Location is captured only at clock-in and clock-out and compared with the job-site radius. Out-of-range events are flagged for review, never silently rejected. No continuous tracking.'],
-  ['Scheduling by job site', 'Create shifts and recurring weeks, assign crews, add instructions. Employees are notified instantly; changes keep a full history.'],
-  ['Transparent timesheet adjustments', 'Correct hours with a required reason. The original record is never overwritten — employees see the original, the change, who made it and why, and can dispute it.'],
-  ['Your overtime policy', 'Daily, weekly, both or none — you set the hours and the rate to match your company policy. Never double-counted, with a clear explanation of every number.'],
-  ['Crew clock-in', 'A foreman clocks in the whole crew from one phone — even offline. Every entry records who made it.'],
-  ['Shift swaps, open shifts & time off', 'Workers swap shifts, pick up open shifts and request time off from their phone. Managers approve in one tap and get warned about conflicts.'],
-  ['Safety forms', 'Report incidents, near misses and hazards with a photo. Run toolbox talks and collect sign-offs on each worker’s phone.'],
-  ['Your language', 'English, Español, Français, ਪੰਜਾਬੀ, हिन्दी and ગુજરાતી — each person picks their own, including emails and alerts.'],
-  ['Payroll preparation', 'Approved hours flow into pay-period summaries with regular and overtime hours, gross estimates and an explanation of every number. Export for ADP, Gusto, QuickBooks, Wagepoint or a spreadsheet.'],
-  ['Built-in messaging', 'Message employees and crews in real time, send announcements, see read receipts. No SMS fees, no third-party chat.'],
-  ['Security first', 'Every request is authorised on our servers and again by the database. Company data is isolated. Administrators use two-step verification. All sensitive changes are audited.'],
-];
 
 export function Home() {
   useSeo('/');
@@ -81,6 +90,22 @@ export function Home() {
         </div>
       </Section>
       <Section>
+        <h2>Built for your trade</h2>
+        <div className="pub-grid">
+          {INDUSTRIES.map((i) => (
+            <Link key={i.slug} to={`/industries/${i.slug}`} className="pub-card pub-card-link">
+              <h3>{i.name}</h3>
+              <p>{i.intro}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+      <Section tone="light">
+        <h2>Questions contractors ask</h2>
+        <FaqList items={FAQ.slice(0, 6)} />
+        <p><Link to="/faq">See all questions →</Link></p>
+      </Section>
+      <Section>
         <div className="pub-final">
           <h2>Start in five minutes</h2>
           <p>Create your company, add a job site, invite your crew. They download the app and clock in.</p>
@@ -98,8 +123,14 @@ export function Features() {
       <h1>Features</h1>
       <p className="pub-lead">One connected platform: employer web dashboard, employee mobile app for iPhone and Android, and a secure backend.</p>
       <div className="pub-grid">{FEATURES.map(([title, body]) => <article key={title} className="pub-card"><h2 className="h3">{title}</h2><p>{body}</p></article>)}</div>
+      <h2 style={{ marginTop: 48 }}>How it works</h2>
+      <ol className="pub-steps">
+        {HOW_IT_WORKS.map(([t, b]) => <li key={t}><strong>{t}.</strong> {b}</li>)}
+      </ol>
       <h2 style={{ marginTop: 48 }}>Roles that match how your company works</h2>
       <p>Owners, administrators, managers, supervisors (limited to their job sites), payroll staff and employees each see only what they need. Permissions are enforced by our servers, not just hidden in the screen.</p>
+      <p>Built for <Link to="/industries/construction">construction</Link>, <Link to="/industries/electrical">electrical</Link>, <Link to="/industries/plumbing">plumbing</Link> and <Link to="/industries/hvac">HVAC</Link> companies. Questions? Read the <Link to="/faq">FAQ</Link>.</p>
+      <div className="pub-final"><a className="pub-btn" href={appUrl('/signup')}>Create your free account</a></div>
     </Section>
   );
 }
@@ -116,6 +147,14 @@ export function Pricing() {
         <a className="pub-btn" href={appUrl('/signup')}>Create your account</a>
       </div>
       <p className="pub-note">Paid plans will be introduced later. Existing customers will get at least 60 days’ notice before any charge, and can export their data at any time.</p>
+      <h2 style={{ marginTop: 48 }}>Everything is included</h2>
+      <ul className="pub-checks">
+        {FEATURES.map(([t]) => <li key={t}>{t}</li>)}
+        <li>Unlimited employees, job sites and companies</li>
+        <li>Employer web dashboard, iPhone and Android apps</li>
+      </ul>
+      <h2 style={{ marginTop: 48 }}>Pricing questions</h2>
+      <FaqList items={FAQ.filter((x) => /cost|payroll|setup/i.test(x.q))} />
     </Section>
   );
 }
@@ -129,7 +168,11 @@ export function Contact() {
         <article className="pub-card"><h2 className="h3">Sales & demos</h2><p><a href="mailto:hello@bluecollarshift.com">hello@bluecollarshift.com</a></p></article>
         <article className="pub-card"><h2 className="h3">Customer support</h2><p><a href="mailto:support@bluecollarshift.com">support@bluecollarshift.com</a></p><p>Mon–Fri, 8 am – 5 pm Mountain Time.</p></article>
         <article className="pub-card"><h2 className="h3">Security reports</h2><p><a href="mailto:security@bluecollarshift.com">security@bluecollarshift.com</a> — see our <Link to="/security">disclosure policy</Link>.</p></article>
+        <article className="pub-card"><h2 className="h3">Privacy requests</h2><p><a href="mailto:privacy@bluecollarshift.com">privacy@bluecollarshift.com</a> — access or correction of your personal information.</p></article>
       </div>
+      <h2 style={{ marginTop: 48 }}>Getting help faster</h2>
+      <p>Tell us your company name, what you were doing and what you expected to happen. A screenshot helps. Signed-in users can also send feedback — typed or as a voice note — from the Feedback button inside the app.</p>
+      <p>We reply to support emails within one business day. Many answers are already in the <Link to="/faq">FAQ</Link>.</p>
     </Section>
   );
 }
@@ -204,6 +247,81 @@ export function SecurityPolicy() {
   );
 }
 
+export function FaqPage() {
+  useSeo('/faq');
+  return (
+    <Section>
+      <Crumbs trail={[['FAQ']]} />
+      <h1>Frequently asked questions</h1>
+      <p className="pub-lead">Straight answers about Blue Collar for contractors, office managers and crews.</p>
+      <FaqList items={FAQ} level={2} />
+      <p>Still have a question? Email <a href="mailto:hello@bluecollarshift.com">hello@bluecollarshift.com</a>.</p>
+      <div className="pub-final"><a className="pub-btn" href={appUrl('/signup')}>Create your free account</a></div>
+    </Section>
+  );
+}
+
+export function IndustriesPage() {
+  useSeo('/industries');
+  return (
+    <Section>
+      <Crumbs trail={[['Industries']]} />
+      <h1>Built for trade businesses with crews in the field</h1>
+      <p className="pub-lead">Blue Collar fits companies whose people work on job sites, not at desks — from a small crew to many sites across Canada, the United States and Mexico.</p>
+      <div className="pub-grid">
+        {INDUSTRIES.map((i) => (
+          <Link key={i.slug} to={`/industries/${i.slug}`} className="pub-card pub-card-link">
+            <h2 className="h3">{i.name}</h2>
+            <p>{i.intro}</p>
+          </Link>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function IndustryPage({ slug: fixed }: { slug?: string }) {
+  const params = useParams();
+  const slug = fixed ?? params.slug ?? '';
+  const ind = INDUSTRY_BY_SLUG[slug];
+  useSeo(ind ? `/industries/${slug}` : '/404');
+  if (!ind) return <NotFound />;
+  return (
+    <>
+      <Section>
+        <Crumbs trail={[['Industries', '/industries'], [ind.name]]} />
+        <h1>{ind.h1}</h1>
+        <p className="pub-lead">{ind.intro}</p>
+        <a className="pub-btn" href={appUrl('/signup')}>Start free</a>
+      </Section>
+      <Section tone="light">
+        <div className="pub-split">
+          <div>
+            <h2>Sound familiar?</h2>
+            <ul>{ind.problems.map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+          <div>
+            <h2>How Blue Collar helps</h2>
+            {ind.solutions.map(([t, b]) => <p key={t}><strong>{t}.</strong> {b}</p>)}
+          </div>
+        </div>
+      </Section>
+      <Section>
+        <h2>{ind.name} questions</h2>
+        <FaqList items={ind.faq} />
+        <p>See <Link to="/features">all features</Link>, <Link to="/pricing">pricing</Link> and the full <Link to="/faq">FAQ</Link>.</p>
+      </Section>
+    </>
+  );
+}
+
 export function NotFound() {
-  return <Section><h1>Page not found</h1><p><Link to="/">Go to the home page</Link></p></Section>;
+  useSeo('/404');
+  return (
+    <Section>
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist or has moved.</p>
+      <p><Link to="/">Home</Link> · <Link to="/features">Features</Link> · <Link to="/faq">FAQ</Link> · <Link to="/contact">Contact</Link></p>
+    </Section>
+  );
 }

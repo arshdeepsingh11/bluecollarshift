@@ -1,6 +1,6 @@
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
-import { Home, Features, Pricing, Contact, Privacy, Terms, SecurityPolicy, NotFound } from '../pages/public/Pages';
+import { Home, Features, Pricing, Contact, Privacy, Terms, SecurityPolicy, NotFound, FaqPage, IndustriesPage, IndustryPage } from '../pages/public/Pages';
 import { appUrl } from '../lib/surface';
 import '../styles/public.css';
 
@@ -11,6 +11,9 @@ export function PublicRoutes() {
       <Route index element={<Home />} />
       <Route path="features" element={<Features />} />
       <Route path="pricing" element={<Pricing />} />
+      <Route path="faq" element={<FaqPage />} />
+      <Route path="industries" element={<IndustriesPage />} />
+      <Route path="industries/:slug" element={<IndustryPage />} />
       <Route path="contact" element={<Contact />} />
       <Route path="privacy" element={<Privacy />} />
       <Route path="terms" element={<Terms />} />
@@ -28,8 +31,9 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         <Link to="/" className="pub-brand"><img src="/brand/logo.svg" alt="" width={44} height={44} /><span>Blue Collar</span></Link>
         <nav aria-label="Primary">
           <Link to="/features">Features</Link>
+          <Link to="/industries">Industries</Link>
           <Link to="/pricing">Pricing</Link>
-          <Link to="/contact">Contact</Link>
+          <Link to="/faq">FAQ</Link>
           <a href={appUrl('/login')}>Sign in</a>
           <a className="pub-cta" href={appUrl('/signup')}>Start free</a>
         </nav>
@@ -41,6 +45,13 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <p>Scheduling, GPS attendance and payroll preparation for the trades in Canada, the United States and Mexico.</p>
         </div>
         <nav aria-label="Footer">
+          <Link to="/features">Features</Link>
+          <Link to="/pricing">Pricing</Link>
+          <Link to="/faq">FAQ</Link>
+          <Link to="/industries/construction">Construction</Link>
+          <Link to="/industries/electrical">Electrical</Link>
+          <Link to="/industries/plumbing">Plumbing</Link>
+          <Link to="/industries/hvac">HVAC</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
           <Link to="/security">Security</Link>
@@ -54,7 +65,9 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
 export default function PublicSite() {
   const loc = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [loc.pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [loc.pathname]);
   return (
     <PublicLayout>
       <PublicRoutes />

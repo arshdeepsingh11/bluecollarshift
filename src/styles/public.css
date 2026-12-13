@@ -49,3 +49,22 @@
   .pub-hero-logo { max-width: 200px; order: -1; }
   .pub-footer { grid-template-columns: 1fr; }
 }
+
+/* FAQ (details/summary: works without JavaScript and is read by crawlers) */
+.pub-faq { display: grid; gap: 10px; margin: 16px 0 24px; }
+.pub-faq details { border: 1px solid var(--bc-border); border-radius: 12px; background: #fff; padding: 0 18px; }
+.pub-faq summary { cursor: pointer; list-style: none; padding: 16px 0; display: flex; justify-content: space-between; gap: 12px; }
+.pub-faq summary::-webkit-details-marker { display: none; }
+.pub-faq summary::after { content: '+'; font-weight: 700; color: var(--bc-primary); font-size: 20px; line-height: 1; }
+.pub-faq details[open] summary::after { content: '−'; }
+.pub-faq summary h2, .pub-faq summary h3 { margin: 0; font-size: 17px; }
+.pub-faq details p { margin: 0 0 16px; color: var(--bc-text-2); }
+.pub-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 16px; font-size: 14px; color: var(--bc-text-2); }
+.pub-crumbs li + li::before { content: '›'; margin-right: 6px; }
+.pub-crumbs a { color: var(--bc-text-2); }
+.pub-card-link { text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+.pub-card-link:hover, .pub-card-link:focus-visible { border-color: var(--bc-primary); box-shadow: 0 4px 16px rgba(1, 107, 147, .12); }
+.pub-checks { columns: 2; gap: 32px; padding-left: 0; list-style: none; }
+.pub-checks li { break-inside: avoid; padding: 4px 0 4px 26px; position: relative; }
+.pub-checks li::before { content: '✓'; position: absolute; left: 0; color: var(--bc-primary); font-weight: 700; }
+@media (max-width: 800px) { .pub-checks { columns: 1; } }
