@@ -166,6 +166,7 @@ export const en = {
   'people.effective_from': 'Effective from',
   'people.invite_sent': 'Invitation sent to {email}.',
   'people.revoke': 'Cancel invitation',
+  'people.email_bounced': 'Email bounced — check the address and invite again', 'people.email_failed': 'Email could not be sent — revoke and invite again', 'people.email_delivered': 'Email delivered',
   'people.expires': 'Expires {date}',
   'people.no_people': 'No people yet. Invite your first employee.',
 
@@ -346,6 +347,7 @@ export const en = {
   'error.forbidden': 'You don’t have permission to do this.',
   'error.network': 'Can’t reach Blue Collar. Check your connection.',
   'error.session': 'Your session expired. Please sign in again.',
+  'error.page_title': 'Something went wrong', 'error.page_body': 'This page could not load. Reload to try again — your data is safe.', 'error.reload': 'Reload page',
 
   'common.saved': 'Saved.',
   'lang.label': 'Language',
