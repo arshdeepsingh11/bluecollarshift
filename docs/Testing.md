@@ -69,3 +69,7 @@ Manual checks:
 15. Feedback: voice note (up to 2 min) + screenshot → visible in admin Feedback, files play/open.
 16. Safety: report with photo → supervisor notified; toolbox talk → attendees sign.
 17. Turnstile: with site key set, login without the check fails; without key, login works as before.
+
+## December 2026
+Automated: shared + web 49 (adds `effects.test.ts` blank-page guard, `seo.test.ts` titles/descriptions/structured data/CSP hash), server 99 (adds `invite-delivery.test.ts`, 7), mobile 19. Lighthouse (FAQ page): performance 99, accessibility 100 after contrast/heading fixes, best practices 100, SEO 100.
+Manual: click every header/footer link on bluecollarshift.com (no blank page); open /nope → 404 page with status 404; Rich Results Test on / and /faq; invite a fake address → "Email bounced" badge + notification.

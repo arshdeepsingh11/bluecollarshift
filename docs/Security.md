@@ -57,3 +57,11 @@ Rate limits: tested (21st call to a 20/min public route → 429 `rate_limited`).
 - CSP allows `challenges.cloudflare.com` (script, frame); `Permissions-Policy: microphone=(self)`.
 - Crew clock-in: only crew leads / attendance.crew, only people on the same shift today, each event records who entered it.
 - Feedback table has no `app_user` access; only the API (system role after permission check).
+
+## December 2026 hardening
+- Fixed a blank-page crash on the public site (an effect returned a Promise from `scrollTo`); added an app-wide error boundary (friendly reload screen, one automatic reload after a deploy) and a test that blocks the pattern.
+- CSP: the one pre-render inline script is allowed by SHA-256 hash (no `unsafe-inline`); a test keeps the hash in sync.
+- Dependencies: `ws`, `engine.io-client`, `cross-spawn` updated; web and server `npm audit --omit=dev` = 0. Mobile: 3 moderate in Expo build tooling (minimatch), not shipped in the app.
+- Email: DMARC raised from `p=none` to `p=quarantine` (all real mail is DKIM-signed by Resend).
+- Resend webhook: Svix HMAC-SHA256 signature, 5-minute replay window, constant-time compare, raw body only in that plugin, rate limited.
+- Contact addresses (hello@, support@, security@, privacy@, legal@) need inbound mail: domain has no MX record yet → ImprovMX forwarding (owner sign-up pending).

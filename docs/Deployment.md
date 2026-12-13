@@ -43,6 +43,12 @@ Set `bc_api` password (32+ random chars), store it only in the server env.
 - Turnstile order: 1) create the free Cloudflare Turnstile widget (domains: bluecollarshift.com, app., admin.) 2) deploy web + mobile with the site key 3) **then** Supabase → Authentication → Attack Protection → enable CAPTCHA (Turnstile) with the secret. Enabling it earlier blocks every login.
 - Mobile needs a new build (new native modules: expo-audio, expo-image-picker, react-native-webview).
 
+## 5c. December 2026 additions
+- Render: optional `RESEND_WEBHOOK_SECRET` (Resend → Webhooks → endpoint `https://api.bluecollarshift.com/api/v1/webhooks/resend`, events: email.delivered, email.bounced, email.complained → copy signing secret).
+- Database: apply migration 0600 (back up first).
+- Public site: every page is static (`dist/*.html`); unknown paths return a real 404 (`dist/404.html`). `sitemap.xml` and `llms-full.txt` are generated at build time — do not edit by hand.
+- Mobile: public values are in `eas.json`; set the Supabase publishable key once with `eas env:create`.
+
 ## 6. Release checklist
 - [ ] CI green on `main` · [ ] migration applied on dev and verified · [ ] backup taken · [ ] env reviewed (no secrets in git) · [ ] `/health/ready` OK · [ ] smoke test: sign up, invite, clock in from phone, approve, payroll export.
 

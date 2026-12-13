@@ -146,3 +146,10 @@ Not company-scoped:
 | feedback | PATCH | `/admin/feedback/:id` | platform.feedback.manage |
 
 Uploads: the API returns a signed upload URL (valid 2 h, one file, max 5 MB, audio or image). Files are read only through signed download URLs (10 min).
+
+## Webhooks (Dec 2026)
+| Method | Path | Auth |
+|---|---|---|
+| POST | `/api/v1/webhooks/resend` | Svix signature (`RESEND_WEBHOOK_SECRET`); 503 when unset, 401 on bad/old (>5 min) signature |
+
+Handles `email.delivered`, `email.bounced`, `email.complained` for invitation emails → `invitations.email_status`. A bounce notifies the inviter (`invite.bounced`). A late "delivered" never overwrites a bounce. `GET /companies/:id/invitations` now returns `emailStatus`.

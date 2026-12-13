@@ -55,5 +55,9 @@ Fix: RLS helpers return arrays once per query: `col = any ((select app.my_compan
 - Storage bucket `uploads` (private, 5 MB, audio/image) — created only if the `storage` schema exists.
 - Rollback: `supabase/ROLLBACK.md` (tested: existing data kept; migration re-applies cleanly).
 
+## 5c. Migration 0600 — invitation delivery (Dec 2026)
+- `invitations.email_message_id` (unique when set), `email_status` (sent/failed/delivered/bounced/complained, default sent), `email_status_at`.
+- Written only by the API system role (send result + Resend webhook). Rollback: `supabase/ROLLBACK.md` (0600).
+
 ## 6. Live dev project status
 **Not yet inspected/migrated.** The Supabase connector in this session has no access to project `zrrqixdqrsjbetltaqcd`. All migrations were verified on a local Postgres 16 with a Supabase emulation (`server/tests/fixtures/supabase-emulation.sql`) plus the original `supabase/schema.sql`, `rls_policies.sql`, `employee_invites.sql`. Procedure for the live dev project: `supabase/README.md`.
