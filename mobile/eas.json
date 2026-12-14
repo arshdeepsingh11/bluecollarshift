@@ -18,7 +18,8 @@
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.bluecollarshift.com",
         "EXPO_PUBLIC_SUPABASE_URL": "https://zrrqixdqrsjbetltaqcd.supabase.co",
-        "EXPO_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGWFyzKAJtUeAQtZ"
+        "EXPO_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGWFyzKAJtUeAQtZ",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_-N4QUuxsSp8jlIJPgWgCow_EJ-ZaaZ3"
       }
     },
     "production": {
@@ -27,7 +28,8 @@
       "env": {
         "EXPO_PUBLIC_API_URL": "https://api.bluecollarshift.com",
         "EXPO_PUBLIC_SUPABASE_URL": "https://zrrqixdqrsjbetltaqcd.supabase.co",
-        "EXPO_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGWFyzKAJtUeAQtZ"
+        "EXPO_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGWFyzKAJtUeAQtZ",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_-N4QUuxsSp8jlIJPgWgCow_EJ-ZaaZ3"
       }
     }
   },
