@@ -7,6 +7,7 @@ import type { ExpoConfig } from 'expo/config';
 const config: ExpoConfig = {
   name: 'Blue Collar',
   slug: 'blue-collar',
+  owner: 'arshthakur',
   scheme: 'bluecollar',
   version: '1.0.0',
   orientation: 'portrait',
@@ -49,7 +50,8 @@ const config: ExpoConfig = {
   ],
   experiments: { typedRoutes: true },
   extra: {
-    eas: { projectId: process.env.EAS_PROJECT_ID },
+    // Public project ID (not a secret) — created with `eas init` on Dec 15, 2026.
+    eas: { projectId: '8c3579d0-bc44-406a-8389-2b4fb2391c3d' },
   },
 };
 
