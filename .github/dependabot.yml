@@ -1,26 +1,49 @@
 version: 2
+# Calm setup: one grouped PR per folder per month (minor + patch only).
+# Major upgrades (TypeScript 7, Node 25+, Fastify plugin majors, action majors)
+# are ignored here and done by hand with full tests.
+# Security fixes still arrive immediately (Dependabot security updates ignore this schedule).
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 5
-    groups: { minor-and-patch: { update-types: [minor, patch] } }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 2
+    groups: { web: { update-types: [minor, patch] } }
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
   - package-ecosystem: npm
     directory: /server
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 5
-    groups: { minor-and-patch: { update-types: [minor, patch] } }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 2
+    groups: { server: { update-types: [minor, patch] } }
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
   - package-ecosystem: npm
     directory: /shared
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 2
+    groups: { shared: { update-types: [minor, patch] } }
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
   # Expo SDK versions must move together (npx expo install --fix) — security updates only.
   - package-ecosystem: npm
     directory: /mobile
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
     open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups: { actions: { patterns: ["*"] } }
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+  # Render runs Node 22 LTS; image majors are upgraded by hand.
   - package-ecosystem: docker
     directory: /server
     schedule: { interval: monthly }
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
