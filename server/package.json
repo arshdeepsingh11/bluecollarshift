@@ -17,22 +17,22 @@
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
-    "@fastify/helmet": "^13.0.1",
+    "@fastify/helmet": "^13.2.1",
     "@fastify/rate-limit": "^11.3.0",
-    "fastify": "^5.2.1",
+    "fastify": "^5.12.9",
     "jose": "^6.3.1",
     "pg": "^8.13.1",
     "socket.io": "^4.8.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.10.7",
+    "@types/node": "^22.20.8",
     "@types/pg": "^8.11.10",
     "autocannon": "^9.0.0",
     "esbuild": "^0.28.2",
     "socket.io-client": "^4.8.1",
     "tsx": "^4.19.2",
-    "typescript": "~5.7.3",
+    "typescript": "~5.9.3",
     "vitest": "^5.1.2"
   }
 }
